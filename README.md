@@ -57,6 +57,41 @@ codex/status/error
 
 ## Nix
 
+### NixOS Flake Install
+
+Add this repository as a flake input:
+
+```nix
+{
+  inputs = {
+    kde-codex-sensor.url = "github:Briaoeuidhtns/kde-codex-sensor";
+  };
+}
+```
+
+Add the package to your NixOS system packages:
+
+```nix
+{ inputs, pkgs, ... }:
+
+{
+  environment.systemPackages = [
+    inputs.kde-codex-sensor.packages.${pkgs.system}.default
+  ];
+}
+```
+
+Rebuild and restart KSystemStats:
+
+```bash
+sudo nixos-rebuild switch --flake /path/to/your/nixos-config#your-host
+systemctl --user restart plasma-ksystemstats.service
+```
+
+After OpenCode is connected with `/connect`, open KDE System Monitor and look for sensors under `Codex` / `codex`.
+
+### Local Development
+
 Enter a development shell:
 
 ```bash
